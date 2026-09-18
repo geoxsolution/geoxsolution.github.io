@@ -1,0 +1,13 @@
+{
+  "name": "GeoX Spatial Solution",
+  "short_name": "GeoX",
+  "description": "Making Spatial Skills Simple — GIS and Remote Sensing learning platform.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f7f9fb",
+  "theme_color": "#f7f9fb",
+  "icons": [
+    { "src": "assets/icons/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

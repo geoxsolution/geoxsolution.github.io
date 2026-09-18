@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+  <defs>
+    <clipPath id="globeClip">
+      <circle cx="350" cy="350" r="260"/>
+    </clipPath>
+  </defs>
+
+  <!-- orbit rings -->
+  <circle cx="350" cy="350" r="320" fill="none" stroke="#3573A6" stroke-opacity="0.18" stroke-width="1"/>
+  <circle cx="350" cy="350" r="380" fill="none" stroke="#3573A6" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- globe base -->
+  <circle cx="350" cy="350" r="260" fill="#E4EFF8" stroke="#3573A6" stroke-opacity="0.3" stroke-width="1.5"/>
+
+  <g clip-path="url(#globeClip)">
+    <!-- stylized landmass blobs (decorative, not geographically precise) -->
+    <path d="M120,260 C170,210 250,220 290,260 C330,300 320,350 270,370 C220,390 160,380 130,340 C100,300 90,290 120,260 Z" fill="#BFDCEE"/>
+    <path d="M300,180 C360,150 430,170 450,220 C470,270 430,300 380,290 C330,280 300,260 290,230 C282,208 280,195 300,180 Z" fill="#BFDCEE"/>
+    <path d="M380,380 C440,360 500,390 500,440 C500,490 450,520 400,500 C350,480 340,440 350,410 C356,394 360,388 380,380 Z" fill="#BFDCEE"/>
+    <path d="M150,450 C210,430 260,460 260,500 C260,540 220,560 180,545 C140,530 130,500 135,475 C138,463 140,458 150,450 Z" fill="#BFDCEE"/>
+    <path d="M420,470 C460,460 500,480 495,510 C490,540 455,550 430,535 C410,523 408,500 412,486 Z" fill="#BFDCEE"/>
+
+    <!-- latitude curves suggesting globe curvature -->
+    <path d="M90,260 C220,220 480,220 610,260" fill="none" stroke="#3573A6" stroke-opacity="0.16" stroke-width="1"/>
+    <path d="M90,350 C220,320 480,320 610,350" fill="none" stroke="#3573A6" stroke-opacity="0.16" stroke-width="1"/>
+    <path d="M90,440 C220,470 480,470 610,440" fill="none" stroke="#3573A6" stroke-opacity="0.16" stroke-width="1"/>
+    <!-- meridian -->
+    <ellipse cx="350" cy="350" rx="120" ry="260" fill="none" stroke="#3573A6" stroke-opacity="0.14" stroke-width="1"/>
+  </g>
+
+  <!-- dashed connector lines from pins out to data points -->
+  <g fill="none" stroke="#3573A6" stroke-opacity="0.4" stroke-width="1.4" stroke-dasharray="4 5">
+    <path d="M270,300 C 340,260 420,270 470,230"/>
+    <path d="M330,470 C 390,500 440,530 480,560"/>
+    <path d="M210,420 C 170,470 130,500 90,540"/>
+  </g>
+  <g fill="#3573A6">
+    <circle cx="470" cy="230" r="5"/>
+    <circle cx="480" cy="560" r="5"/>
+    <circle cx="90" cy="540" r="5"/>
+  </g>
+
+  <!-- map pin markers over the landmass -->
+  <g fill="#2E6DA4">
+    <path d="M270 275 c0 22 22 32 22 55 c0 -23 22 -33 22 -55 a22 22 0 1 0 -44 0Z"/>
+    <circle cx="292" cy="277" r="8" fill="#F7F9FB"/>
+
+    <path d="M330 440 c0 22 22 32 22 55 c0 -23 22 -33 22 -55 a22 22 0 1 0 -44 0Z"/>
+    <circle cx="352" cy="442" r="8" fill="#F7F9FB"/>
+
+    <path d="M188 392 c0 20 20 29 20 50 c0 -21 20 -30 20 -50 a20 20 0 1 0 -40 0Z"/>
+    <circle cx="208" cy="394" r="7" fill="#F7F9FB"/>
+  </g>
+</svg>

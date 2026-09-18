@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#F7F9FB" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#F7F9FB" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#F7F9FB" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#3573A6" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#F7F9FB"/>
+
+  <!-- ============ 1. Faint topographic elevation contours ============ -->
+  <!-- nested organic rings, like contour lines around a peak, top-left and bottom-right -->
+  <g fill="none" stroke="#3573A6">
+    <path d="M-40,-20 C 40,-60 160,-70 220,10 C 280,90 240,190 140,220 C 40,250 -60,180 -60,90 C -60,40 -80,10 -40,-20 Z" stroke-opacity="0.16" stroke-width="1.2"/>
+    <path d="M-90,-60 C 30,-120 210,-130 300,-10 C 390,110 320,260 160,300 C 0,340 -140,240 -140,110 C -140,40 -170,-10 -90,-60 Z" stroke-opacity="0.11" stroke-width="1.1"/>
+    <path d="M-150,-110 C 10,-190 270,-200 390,-30 C 510,140 410,340 190,390 C -30,440 -220,300 -220,130 C -220,30 -260,-40 -150,-110 Z" stroke-opacity="0.07" stroke-width="1"/>
+
+    <path d="M1960,860 C 1880,820 1760,810 1700,890 C 1640,970 1680,1070 1780,1100 C 1880,1130 1980,1060 1980,970 C 1980,920 2000,890 1960,860 Z" stroke-opacity="0.16" stroke-width="1.2"/>
+    <path d="M2010,900 C 1890,840 1710,850 1620,970 C 1530,1090 1600,1240 1760,1280 C 1920,1320 2060,1220 2060,1090 C 2060,1020 2090,970 2010,900 Z" stroke-opacity="0.1" stroke-width="1.1"/>
+  </g>
+
+  <!-- flowing elevation bands sweeping the full width, staying near top and bottom edges -->
+  <g fill="none" stroke="#3573A6">
+    <path d="M-40,150 C 220,70 380,210 620,120 C 860,40 1040,170 1300,90 C 1500,30 1700,80 1960,40" stroke-opacity="0.13" stroke-width="1.3"/>
+    <path d="M-60,240 C 200,180 420,290 660,220 C 900,150 1080,260 1360,190 C 1560,140 1760,190 1980,150" stroke-opacity="0.09" stroke-width="1.1"/>
+    <path d="M-40,960 C 220,1020 400,880 660,950 C 920,1020 1080,900 1360,970 C 1560,1020 1760,970 1980,1010" stroke-opacity="0.13" stroke-width="1.3"/>
+    <path d="M-60,880 C 200,930 380,820 640,870 C 900,920 1040,830 1300,880 C 1520,920 1740,870 1980,900" stroke-opacity="0.08" stroke-width="1.1"/>
+  </g>
+
+  <!-- ============ 2. Subtle coordinate / grid patterns ============ -->
+  <g>
+    <rect x="1560" y="0" width="360" height="280" fill="url(#grid)"/>
+    <rect x="0" y="800" width="340" height="280" fill="url(#grid)"/>
+  </g>
+  <!-- coordinate ruler ticks along the top edge, corner accent -->
+  <g fill="none" stroke="#17344D" stroke-opacity="0.16" stroke-width="1">
+    <path d="M1500,0 V10 M1540,0 V10 M1580,0 V16 M1620,0 V10 M1660,0 V10 M1700,0 V16 M1740,0 V10 M1780,0 V10 M1820,0 V16 M1860,0 V10 M1900,0 V10"/>
+  </g>
+  <g font-family="Space Grotesk, sans-serif" font-size="11" letter-spacing="1" fill="#4C6377" fill-opacity="0.28">
+    <text x="1584" y="30">23.8&#176;N</text>
+    <text x="1704" y="30">90.4&#176;E</text>
+  </g>
+
+  <!-- ============ 3. Very light map / terrain linework ============ -->
+  <!-- faint parcel / boundary outlines -->
+  <g fill="none" stroke="#17344D" stroke-opacity="0.07" stroke-width="1">
+    <path d="M60,470 L150,440 L210,500 L190,580 L90,590 L40,540 Z"/>
+    <path d="M150,440 L230,410 L280,460 L210,500 Z"/>
+    <path d="M1720,560 L1810,540 L1860,600 L1820,670 L1740,660 L1700,610 Z"/>
+  </g>
+  <!-- terrain hachure texture, small cluster -->
+  <g fill="none" stroke="#3573A6" stroke-opacity="0.1" stroke-width="1">
+    <path d="M40,700 q 40,-16 80,0 t 80,0"/>
+    <path d="M30,720 q 40,-16 80,0 t 80,0"/>
+    <path d="M20,740 q 40,-16 80,0 t 80,0"/>
+    <path d="M10,760 q 40,-16 80,0 t 80,0"/>
+  </g>
+
+  <!-- ============ 6. Soft blue geometric lines suggesting spatial data ============ -->
+  <!-- triangulated node networks, top-right and bottom-left -->
+  <g fill="none" stroke="#3573A6" stroke-opacity="0.22" stroke-width="1">
+    <path d="M1750,120 L1840,190 L1770,260 L1750,120 L1860,80 L1840,190"/>
+    <path d="M120,880 L230,930 L180,1000 L80,960 L120,880 L230,930"/>
+  </g>
+  <g fill="#3573A6">
+    <circle cx="1750" cy="120" r="3" fill-opacity="0.4"/>
+    <circle cx="1840" cy="190" r="3" fill-opacity="0.4"/>
+    <circle cx="1770" cy="260" r="3" fill-opacity="0.4"/>
+    <circle cx="1860" cy="80" r="3" fill-opacity="0.4"/>
+    <circle cx="120" cy="880" r="3" fill-opacity="0.4"/>
+    <circle cx="230" cy="930" r="3" fill-opacity="0.4"/>
+    <circle cx="180" cy="1000" r="3" fill-opacity="0.4"/>
+    <circle cx="80" cy="960" r="3" fill-opacity="0.4"/>
+  </g>
+
+  <!-- ============ 4. Minimal location-point motifs ============ -->
+  <g fill="#3573A6">
+    <circle cx="150" cy="130" r="4" fill-opacity="0.35"/>
+    <circle cx="150" cy="130" r="10" fill="none" stroke="#3573A6" stroke-opacity="0.22" stroke-width="1"/>
+
+    <circle cx="1500" cy="960" r="4" fill-opacity="0.32"/>
+    <circle cx="1500" cy="960" r="10" fill="none" stroke="#3573A6" stroke-opacity="0.2" stroke-width="1"/>
+
+    <circle cx="1860" cy="1000" r="3.5" fill-opacity="0.3"/>
+    <circle cx="1860" cy="1000" r="9" fill="none" stroke="#3573A6" stroke-opacity="0.18" stroke-width="1"/>
+
+    <circle cx="330" cy="530" r="3.5" fill-opacity="0.28"/>
+    <circle cx="330" cy="530" r="9" fill="none" stroke="#3573A6" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+
+  <!-- ============ 5. Extremely subtle satellite / geospatial patterns ============ -->
+  <g fill="none" stroke="#17344D">
+    <path d="M-120,-80 A 520 520 0 0 1 420,420" stroke-opacity="0.06" stroke-width="1"/>
+    <path d="M2040,1160 A 520 520 0 0 1 1500,660" stroke-opacity="0.06" stroke-width="1"/>
+    <path d="M1680,-40 A 300 300 0 0 1 1980,300" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 8"/>
+    <path d="M240,1120 A 300 300 0 0 1 -60,760" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 8"/>
+  </g>
+  <g fill="#17344D">
+    <rect x="1774" y="94" width="7" height="7" fill-opacity="0.3" transform="rotate(30 1777 97)"/>
+    <rect x="145" y="1010" width="7" height="7" fill-opacity="0.3" transform="rotate(30 148 1013)"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>

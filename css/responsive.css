@@ -1,0 +1,105 @@
+/* =========================================================
+   GeoX Spatial Solution — Responsive Rules
+   Mobile-first refinements layered on top of style.css
+   ========================================================= */
+
+/* ---------- Laptop / small desktop ---------- */
+@media (max-width: 1180px) {
+  :root { --container: 100%; }
+  .learn-grid { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .project-meta-panel { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 992px) {
+  .hero-grid { flex-direction: column; align-items: flex-start; }
+  .hero-media { width: 100%; margin-top: 1rem; }
+  .hero-media-frame { max-width: 420px; }
+  .hero-actions { justify-content: flex-start; }
+  .hero-globe { width: 440px; bottom: -140px; left: -160px; }
+  .hero-satellite { width: 160px; }
+
+  .geo-panel { max-width: 480px; margin: 0 auto; }
+
+  .split { grid-template-columns: 1fr; }
+  .split .split-visual { order: -1; }
+
+  .trust-grid { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .trust-item:nth-child(2n+1) { border-left: none; padding-left: 0; }
+
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+
+  .article-layout { grid-template-columns: 1fr; }
+  .toc { position: static; margin-bottom: 2rem; border-bottom: 1px solid var(--border-soft); padding-bottom: 1.5rem; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Nav collapses to hamburger ---------- */
+@media (max-width: 900px) {
+  .nav-toggle { display: flex; }
+  .main-nav {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0; right: 0;
+    background: rgba(247,249,251,0.98);
+    box-shadow: 0 16px 30px -20px rgba(23,52,77,0.3);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-soft);
+    flex-direction: column;
+    align-items: stretch;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s var(--ease);
+  }
+  .main-nav.is-open { max-height: 70vh; overflow-y: auto; }
+  .main-nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1.5rem;
+  }
+  .main-nav li { width: 100%; }
+  .main-nav a { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--border-soft); }
+  .main-nav a::after { display: none; }
+  .nav-cta .btn-primary span.btn-label { display: inline; }
+  .nav-cta .btn-outline-desktop { display: none; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .section-pad { padding: 4rem 0; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.4rem) !important; }
+
+  .learn-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .hero-globe { width: 320px; bottom: -120px; left: -140px; opacity: 0.7; }
+  .hero-satellite { width: 120px; }
+  .hero-media-frame { max-width: 100%; }
+
+  .trust-grid { grid-template-columns: 1fr; row-gap: 1.6rem; }
+  .trust-item { border-left: none; padding-left: 0; }
+
+  .subsection-title { flex-direction: column; align-items: flex-start; }
+
+  .project-meta-panel { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+
+  .filter-bar { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.5rem; }
+
+  .back-to-top { right: 1rem; bottom: 1rem; width: 42px; height: 42px; }
+
+  .data-meta { grid-template-columns: 1fr; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 400px) {
+  .container { padding: 0 1.1rem; }
+  .btn { width: 100%; justify-content: center; }
+  .hero-actions .btn { width: auto; }
+}
