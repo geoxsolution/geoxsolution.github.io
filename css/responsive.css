@@ -1,105 +1,158 @@
 /* =========================================================
-   GeoX Spatial Solution — Responsive Rules
-   Mobile-first refinements layered on top of style.css
+   GeoX Spatial Solution: Responsive Rules
+   Every size snaps to the type scale and spacing tokens.
    ========================================================= */
 
-/* ---------- Laptop / small desktop ---------- */
+/* ---------- Laptop ---------- */
 @media (max-width: 1180px) {
-  :root { --container: 100%; }
-  .learn-grid { grid-template-columns: repeat(3, 1fr); }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .project-meta-panel { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 2.375rem; line-height: 1.1; }
+}
+
+/* ---------- Nav collapses to the floating glass menu ---------- */
+@media (max-width: 960px) {
+  .site-header { justify-content: stretch; }
+  .nav-shell { width: 100%; justify-content: space-between; padding: 0.3125rem 0.375rem 0.3125rem 0.875rem; }
+  .main-nav, .nav-shell > .nav-cta { display: none; }
+  .nav-toggle { display: block; }
 }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 992px) {
-  .hero-grid { flex-direction: column; align-items: flex-start; }
-  .hero-media { width: 100%; margin-top: 1rem; }
-  .hero-media-frame { max-width: 420px; }
-  .hero-actions { justify-content: flex-start; }
-  .hero-globe { width: 440px; bottom: -140px; left: -160px; }
-  .hero-satellite { width: 160px; }
+  .section-pad, .tagline, .final-cta { padding: var(--s-700) 0; }
 
-  .geo-panel { max-width: 480px; margin: 0 auto; }
+  .hero { min-height: 76vh; min-height: 76svh; padding: calc(var(--nav-offset) + var(--s-400)) 0 var(--s-700); }
+  .hero-overlay { background: linear-gradient(0deg, rgba(4, 32, 40, 0.6) 0%, rgba(4, 32, 40, 0.45) 18%, rgba(4, 32, 40, 0) 35%), linear-gradient(90deg, rgba(4, 32, 40, 0.9) 0%, rgba(4, 32, 40, 0.8) 60%, rgba(4, 32, 40, 0.45) 85%, rgba(4, 32, 40, 0.3) 100%); }
+  .discover-grid { grid-template-columns: 1fr; gap: var(--s-500); }   /* copy first, map second */
+  .map-print { justify-self: center; max-width: 28rem; }
 
-  .split { grid-template-columns: 1fr; }
-  .split .split-visual { order: -1; }
+  .tools-inner { flex-direction: column; align-items: flex-start; gap: var(--s-200); }
 
-  .trust-grid { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
-  .trust-item:nth-child(2n+1) { border-left: none; padding-left: 0; }
+  .problem-grid, .faq-layout, .split { grid-template-columns: 1fr; gap: var(--s-500); }
+  .faq-layout .section-head { position: static; }
+  
+  .bento .span-4, .bento .span-2 { grid-column: span 3; }
+  .bento .span-6 { grid-column: 1 / -1; }
+  .steps { grid-template-columns: 1fr; }
+
+  .tagline-text { font-size: 1.75rem; line-height: 1.2; }
+  .final-cta h2 { font-size: 1.75rem; line-height: 1.2; }
+
+  .status-card { flex-direction: column; align-items: flex-start; }
 
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
 
-  .article-layout { grid-template-columns: 1fr; }
-  .toc { position: static; margin-bottom: 2rem; border-bottom: 1px solid var(--border-soft); padding-bottom: 1.5rem; }
+  .article-layout { grid-template-columns: 1fr; gap: var(--s-400); }
+  .toc { position: static; padding-bottom: var(--s-300); border-bottom: 1px solid var(--border-soft); }
 
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ---------- Nav collapses to hamburger ---------- */
-@media (max-width: 900px) {
-  .nav-toggle { display: flex; }
-  .main-nav {
-    position: fixed;
-    top: var(--nav-height);
-    left: 0; right: 0;
-    background: rgba(247,249,251,0.98);
-    box-shadow: 0 16px 30px -20px rgba(23,52,77,0.3);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-soft);
-    flex-direction: column;
-    align-items: stretch;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.35s var(--ease);
-  }
-  .main-nav.is-open { max-height: 70vh; overflow-y: auto; }
-  .main-nav ul {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    padding: 0.5rem 1.5rem 1.5rem;
-  }
-  .main-nav li { width: 100%; }
-  .main-nav a { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--border-soft); }
-  .main-nav a::after { display: none; }
-  .nav-cta .btn-primary span.btn-label { display: inline; }
-  .nav-cta .btn-outline-desktop { display: none; }
-}
-
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
-  .section-pad { padding: 4rem 0; }
-  h1 { font-size: clamp(1.9rem, 8vw, 2.4rem) !important; }
+  :root { --gutter: var(--s-200); --nav-offset: 4.5rem; }
+  .site-header { top: var(--s-100); padding: 0 var(--s-100); }
+  .mobile-menu { top: 4rem; left: var(--s-100); right: var(--s-100); padding: var(--s-200); }
 
-  .learn-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; gap: 2.2rem; }
-  .footer-bottom { flex-direction: column; text-align: center; }
+  .section-pad, .tagline, .final-cta { padding: var(--s-600) 0; }
+  .section-head { margin-bottom: var(--s-300); }
+  .section-head p, .hero .lede, .page-hero .lede, .problem-grid > div > p, .final-cta p { font-size: 0.9375rem; line-height: 1.55; }
 
-  .hero-actions { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .hero-globe { width: 320px; bottom: -120px; left: -140px; opacity: 0.7; }
-  .hero-satellite { width: 120px; }
-  .hero-media-frame { max-width: 100%; }
+  h1, .page-hero h1 { font-size: 1.75rem; line-height: 1.15; }
+  h2 { font-size: 1.4375rem; line-height: 1.22; }
+  .hero h1 { font-size: 1.875rem; line-height: 1.12; letter-spacing: -0.025em; }
+  .hero { min-height: 34rem; padding: calc(var(--nav-offset) + var(--s-400)) 0 var(--s-600); justify-content: flex-start; }   /* room below the buttons for the delta to show */
+  .hero-content { margin-bottom: var(--s-400); }
+  .hero-bg img { object-position: 50% 100%; }   /* keep the delta (lower part of the phone crop) in view */
+  /* phones get an even overlay: the text covers most of the portrait crop */
+  /* phones: dark behind the text at the top, the delta shows below the buttons */
+  .hero-overlay { background: linear-gradient(0deg, rgba(4, 32, 40, 0.8) 0%, rgba(4, 32, 40, 0.7) 16%, rgba(4, 32, 40, 0) 32%), linear-gradient(180deg, rgba(4, 32, 40, 0.82) 0%, rgba(4, 32, 40, 0.72) 60%, rgba(4, 32, 40, 0.3) 80%, rgba(4, 32, 40, 0.1) 100%); }
+  .discover { padding: var(--s-500) 0 var(--s-600); }
+  .discover-copy > p { font-size: 0.9375rem; line-height: 1.55; }
+  .map-print { padding: var(--s-200) 0; }
+  .hero .lede { margin-bottom: var(--s-300); }
+  .hero-actions { gap: var(--s-100); }
+  .hero-actions .btn { width: 100%; }
+  .hero-actions .btn-hero-ghost { width: auto; flex: 1 1 0; }   /* About Us and Contact share one row under the main button */
+  .hero-wa { width: 100%; margin-top: var(--s-100); }
+  .tools-list { gap: var(--s-75); }
+  .tools-inner > p { font-size: 1rem; }
+  .tools-list li { padding: 0.4375rem 0.875rem 0.4375rem 0.5625rem; font-size: 0.8125rem; }
+  .tools-list .tool-logo { height: 1.375rem; }
+  .tools-list .ph { font-size: 1.25rem; }
+  .code-panel { font-size: 0.75rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }   /* no sideways scrolling on phones */
 
-  .trust-grid { grid-template-columns: 1fr; row-gap: 1.6rem; }
-  .trust-item { border-left: none; padding-left: 0; }
+  .tagline-text, .final-cta h2 { font-size: 1.5rem; line-height: 1.22; }
+  .final-cta .cta-panel { padding: var(--s-600) var(--s-300); }
+  .final-cta .cta-actions .btn { width: 100%; }
+
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: 1fr; }
+  .bento .span-4, .bento .span-2, .bento .span-6 { grid-column: auto; }
+  .card { padding: var(--s-300); }
+
+  .compare { grid-template-columns: 1fr; }
+  .compare-col + .compare-col { border-left: 0; border-top: 1px solid var(--border-soft); }
+
+  .topic-grid { grid-template-columns: 1fr; }
+  .topic:nth-child(odd) { border-right: 0; }
+  .topic:nth-last-child(2) { border-bottom: 1px solid var(--border-soft); }
+  .topic { padding: var(--s-200); }
+
+  .faq-item summary { font-size: 1rem; line-height: 1.5; padding: var(--s-200) 0; }
+  .faq-answer { padding-right: 0; }
+
+  /* phones: Learn, GEOX and Connect side by side, tops aligned, instead of Connect dropping below */
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-400) var(--s-200); }
+  .footer-col a { overflow-wrap: anywhere; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
 
   .subsection-title { flex-direction: column; align-items: flex-start; }
-
   .project-meta-panel { grid-template-columns: 1fr 1fr; }
   .gallery-grid { grid-template-columns: 1fr; }
-
-  .filter-bar { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.5rem; }
-
-  .back-to-top { right: 1rem; bottom: 1rem; width: 42px; height: 42px; }
-
+  .filter-bar { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--s-75); margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: var(--gutter); }
+  .filter-btn { flex-shrink: 0; }
   .data-meta { grid-template-columns: 1fr; }
+  #geox-data-map { height: 18.75rem; }
+
+  .whatsapp-float { right: var(--s-200); bottom: var(--s-200); padding: 0.5625rem 0.875rem; font-size: 0.75rem; }
+  .back-to-top { right: var(--s-200); bottom: calc(var(--s-200) + 3rem); }
 }
 
 /* ---------- Small phones ---------- */
+@media (max-width: 420px) {
+  .hero h1 { font-size: 1.625rem; line-height: 1.18; }
+}
 @media (max-width: 400px) {
-  .container { padding: 0 1.1rem; }
-  .btn { width: 100%; justify-content: center; }
-  .hero-actions .btn { width: auto; }
+  .project-meta-panel { grid-template-columns: 1fr; }
+  .media-card .meta-row { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Touch: tap targets and no sticky hover ---------- */
+@media (hover: none), (pointer: coarse) {
+  .btn, .filter-btn, .main-nav a { min-height: 2.75rem; }
+  /* small text links get a 2.75rem touch target (UI/UX Pro Max: touch target size) */
+  .footer-col a, .breadcrumb a, .text-link, .footer-bottom a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .footer-col ul { gap: 0; }
+  .social-row a { width: 2.75rem; height: 2.75rem; }
+  a.card:hover, .media-card:hover { transform: none; border-color: var(--border-soft); }
+  .media-card:hover .media img { transform: none; }
+  .map-touch-hint { display: flex; }
+  .map-frame.is-active .map-touch-hint { display: none; }
+}
+
+/* ---------- Hero credit: in the flow on narrow or short screens ----------
+   Absolutely positioned, the credit collided with the CTA when the window was
+   short (for example 150% to 200% browser zoom). */
+@media (max-width: 992px), (max-height: 720px) {
+  .hero-credit-row {
+    position: static;
+    justify-content: flex-end;                             /* still the bottom right corner, but in the flow so it never meets the buttons */
+    margin-top: auto;
+    padding: 0 var(--gutter);
+  }
+  .hero-credit { max-width: 20rem; }
 }

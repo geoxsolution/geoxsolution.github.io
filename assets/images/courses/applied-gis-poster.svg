@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17304d"/>
+      <stop offset="100%" stop-color="#0f2238"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="none" stroke="#2f6fa6" stroke-width="1.5" opacity="0.4" transform="translate(680, 90)">
+    <circle cx="0" cy="0" r="280"/>
+    <circle cx="0" cy="0" r="220"/>
+    <circle cx="0" cy="0" r="160"/>
+    <circle cx="0" cy="0" r="100"/>
+    <circle cx="0" cy="0" r="50"/>
+  </g>
+  <rect x="44" y="38" width="230" height="32" rx="16" fill="#f5c518"/>
+  <text x="159" y="59" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" font-weight="800" letter-spacing="1.5" fill="#17304d">8 DAY LIVE ONLINE COURSE</text>
+  <text x="756" y="54" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13" fill="#c5d3e0">In collaboration with</text>
+  <text x="756" y="72" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#ffffff">Rajshahi University Higher Study Club</text>
+
+  <text x="44" y="138" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="800" fill="#ffffff">Applied GIS, Remote Sensing</text>
+  <text x="44" y="190" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="44" font-weight="800" fill="#f5c518">&amp; AI Automation</text>
+  <text x="44" y="226" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" fill="#d6e6f3">Tools: ArcGIS Pro · QGIS · Google Earth Engine (GEE) · Python (ArcPy) · AI</text>
+
+  <g transform="translate(44, 254)">
+    <rect x="0" y="0" width="170" height="94" rx="8" fill="#1f3f63"/>
+    <rect x="0" y="0" width="170" height="4" rx="2" fill="#f5c518"/>
+    <text x="14" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#f5c518">DAY 1 TO 3</text>
+    <text x="14" y="46" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Foundations</text>
+    <text x="14" y="66" font-family="system-ui, sans-serif" font-size="12" fill="#d6e6f3">GIS concepts, data, queries</text>
+
+    <rect x="180" y="0" width="170" height="94" rx="8" fill="#1f3f63"/>
+    <rect x="180" y="0" width="170" height="4" rx="2" fill="#f5c518"/>
+    <text x="194" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#f5c518">DAY 4 AND 5</text>
+    <text x="194" y="46" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Analysis &amp; Maps</text>
+    <text x="194" y="66" font-family="system-ui, sans-serif" font-size="12" fill="#d6e6f3">Geoprocessing &amp; automation</text>
+
+    <rect x="360" y="0" width="170" height="94" rx="8" fill="#1f3f63"/>
+    <rect x="360" y="0" width="170" height="4" rx="2" fill="#f5c518"/>
+    <text x="374" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#f5c518">DAY 6 AND 7</text>
+    <text x="374" y="46" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Remote Sensing</text>
+    <text x="374" y="66" font-family="system-ui, sans-serif" font-size="12" fill="#d6e6f3">Indices &amp; raster calculation</text>
+
+    <rect x="540" y="0" width="172" height="94" rx="8" fill="#1f3f63"/>
+    <rect x="540" y="0" width="172" height="4" rx="2" fill="#f5c518"/>
+    <text x="554" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#f5c518">DAY 8</text>
+    <text x="554" y="46" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">AI &amp; Python</text>
+    <text x="554" y="66" font-family="system-ui, sans-serif" font-size="12" fill="#d6e6f3">ArcPy &amp; AI workflows</text>
+  </g>
+
+  <g transform="translate(44, 372)">
+    <rect x="0" y="0" width="490" height="86" rx="12" fill="#1f3f63" stroke="#2f6fa6" stroke-width="1.5"/>
+    <text x="20" y="26" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#f5c518">CLASSES START</text>
+    <text x="20" y="48" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">23 Dec 2026</text>
+    <text x="20" y="68" font-family="system-ui, sans-serif" font-size="12" fill="#c5d3e0">9:30 PM · Google Meet</text>
+
+    <line x1="185" y1="16" x2="185" y2="70" stroke="#2f6fa6" stroke-width="1"/>
+    <text x="205" y="26" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#f5c518">YOU GET</text>
+    <text x="205" y="48" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Recordings &amp; Certificate</text>
+    <text x="205" y="68" font-family="system-ui, sans-serif" font-size="12" fill="#c5d3e0">Instructor: Md. Yeamun Hasan Soumick</text>
+
+    <rect x="506" y="0" width="206" height="86" rx="12" fill="#f5c518"/>
+    <text x="522" y="23" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1" fill="#17304d">EARLY BIRD (ENDS 16 DEC)</text>
+    <text x="522" y="53" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#17304d">699 Taka</text>
+    <text x="696" y="51" text-anchor="end" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-decoration="line-through" fill="#43556a">999 Tk</text>
+    <text x="522" y="73" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#17304d">Enroll Now →</text>
+  </g>
+</svg>

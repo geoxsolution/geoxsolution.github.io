@@ -14,7 +14,7 @@ A static website for GeoX Spatial Solution — a GIS and Remote Sensing educatio
 ├── data.html             GeoX Data Repository
 ├── blog.html             Blog listing
 ├── about.html            About GeoX
-├── contact.html          Contact: WhatsApp channel + email/social links
+├── contact.html          Contact: WhatsApp group + email/social links
 ├── favicon.ico
 ├── site.webmanifest
 ├── robots.txt
