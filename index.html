@@ -32,8 +32,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 
-<link rel="stylesheet" href="css/style.css?v=5">
-<link rel="stylesheet" href="css/responsive.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/responsive.css?v=11">
 
 <script type="application/ld+json">
 {
@@ -64,6 +64,7 @@
     <nav class="main-nav" id="main-nav" aria-label="Primary">
       <ul>
         <li><a href="courses.html">Courses</a></li>
+        <li><a href="giveaway.html">Giveaway</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="data.html">Data</a></li>
         <li><a href="blog.html">Blog</a></li>
@@ -160,6 +161,43 @@
           <li><i class="ph ph-sparkle" aria-hidden="true"></i>AI automation</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ SPECIAL GIVEAWAY ============ -->
+  <section class="section-pad" style="padding-top:0;padding-bottom:3.5rem;" aria-labelledby="giveaway-heading">
+    <div class="container">
+      <div class="section-head reveal" style="margin-bottom:1.75rem;" lang="bn">
+        <span class="eyebrow"><span class="badge-dot" style="background:#8a5a12;"></span>🎉 Special Giveaway · Deadline 20 Dec 2026</span>
+        <h2 id="giveaway-heading">ArcGIS Pro-এর এক বছরের লাইসেন্স জিতুন একদম বিনামূল্যে!!!</h2>
+      </div>
+      <article class="giveaway-callout reveal">
+        <div class="split" style="gap:2rem;align-items:center;">
+          <div>
+            <a href="giveaway.html" style="display:block;overflow:hidden;border-radius:var(--r-xl);border:1px solid var(--border-soft);">
+              <img src="assets/images/giveaway-banner.svg?v=2" width="800" height="480" alt="GeoX Special Giveaway — Win a 1-Year ArcGIS Pro License Completely Free" loading="lazy" style="width:100%;height:auto;display:block;">
+            </a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;" lang="bn">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="badge badge-soon"><span class="badge-dot"></span>মোট ৬টি পুরস্কার</span>
+              <span class="tag">ArcGIS for Personal Use (1 Year)</span>
+            </div>
+            <p style="margin:0;color:var(--text-primary);">আপনার GIS শেখার পথকে আরও এগিয়ে নিতে GeoX নিয়ে এসেছে বিশেষ একটি Giveaway! দুটি আলাদা ক্যাটাগরিতে মোট ২ জন বিজয়ী পাবেন ArcGIS for Personal Use-এর এক বছরের লাইসেন্স, যার সঙ্গে থাকছে ArcGIS Pro সফটওয়্যার, ArcGIS Online ও Living Atlas ডেটা এবং Esri প্রশিক্ষণ রিসোর্স।</p>
+            <div class="data-meta" style="margin:0.25rem 0;">
+              <span><strong>ক্যাটাগরি ১ (Referral):</strong> ১ম: ArcGIS Pro লাইসেন্স · ২য় ও ৩য়: সম্পূর্ণ কোর্স ফি Waiver</span>
+              <span><strong>ক্যাটাগরি ২ (Content):</strong> ১ম: ArcGIS Pro লাইসেন্স · ২য় ও ৩য়: ১ মাসের Gemini Pro</span>
+              <span><strong>📅 কনটেন্ট জমার শেষ সময়:</strong> ২০ ডিসেম্বর ২০২৬, রাত ১১:৫৯</span>
+              <span><strong>🎉 বিজয়ী ঘোষণা:</strong> ১ জানুয়ারি ২০২৭, GeoX Facebook পেজে</span>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;padding-top:0.75rem;border-top:1px solid var(--border-soft);">
+              <a href="giveaway.html" class="btn btn-sm btn-primary">বিস্তারিত নিয়মাবলি</a>
+              <a href="https://forms.gle/su653LpGECnXnDW38" target="_blank" rel="noopener" class="btn btn-sm btn-outline">কনটেন্ট জমা দিন ↗</a>
+              <a href="https://forms.gle/FXDF25Ci8xMVXDnu5" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">কোর্সে ভর্তির ফর্ম ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -407,19 +445,114 @@ layer = QgsProject.<span class="f">instance</span>().<span class="f">mapLayersBy
   </div>
   -->
 
-  <!-- ============ COURSE STATUS ============ -->
+  <!-- ============ OUR UPCOMING COURSES ============ -->
   <section class="section-pad" aria-labelledby="courses-heading">
     <div class="container">
-      <div class="status-card reveal">
-        <div>
-          <span class="badge badge-live" style="margin-bottom:0.75rem;"><span class="badge-dot"></span>Enrolling now · Starts 23 Dec 2026</span>
-          <h3 id="courses-heading">Applied GIS, Remote Sensing &amp; AI Automation</h3>
-          <p lang="bn">GeoX Spatial Solution এবং Rajshahi University Higher Study Club এর যৌথ উদ্যোগে আয়োজিত ৮ দিনের লাইভ অনলাইন কোর্স। আর্লি বার্ড ফি: <strong>৳৬৯৯</strong> <del style="color:var(--text-muted);">৳৯৯৯</del> (১৬ ডিসেম্বর পর্যন্ত)।</p>
-        </div>
-        <div style="display:flex;gap:0.625rem;flex-wrap:wrap;flex-shrink:0;">
-          <a href="courses/applied-gis-remote-sensing.html" class="btn btn-outline">View details</a>
-          <a href="https://drive.google.com/file/d/1nc9TIQG6wCt40wIDPCYGPggU1Dtu711I/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost"><i class="ph ph-file-pdf" aria-hidden="true"></i>Course Outline</a>
-          <a href="https://forms.gle/VQAwHRDPMAvLWDTB9" target="_blank" rel="noopener" class="btn btn-primary"><i class="ph ph-note-pencil" aria-hidden="true"></i>Buy course</a>
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="badge-dot" style="background:var(--amber);"></span>In Development · Learning Roadmap</span>
+        <h2 id="courses-heading">Our Upcoming Courses</h2>
+        <p><span class="geox">GEOX</span> Spatial Solution · Making Spatial Skills Simple</p>
+      </div>
+
+      <div class="upcoming-grid">
+        <article class="upcoming-card">
+          <span class="upcoming-num">01</span>
+          <div>
+            <h3>Python for ArcGIS Pro: ArcPy &amp; AI Automation Fundamentals</h3>
+            <div class="tag-row">
+              <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
+              <span class="tag">Python</span>
+              <span class="tag">ArcGIS Pro</span>
+              <span class="tag">ArcPy</span>
+              <span class="tag">AI Automation</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="upcoming-card">
+          <span class="upcoming-num">02</span>
+          <div>
+            <h3>ArcPy Automation &amp; AI-Powered Geoprocessing</h3>
+            <div class="tag-row">
+              <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
+              <span class="tag">ArcPy</span>
+              <span class="tag">Geoprocessing</span>
+              <span class="tag">AI Automation</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="upcoming-card">
+          <span class="upcoming-num">03</span>
+          <div>
+            <h3>ArcPy Spatial Analysis &amp; AI Automation</h3>
+            <div class="tag-row">
+              <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
+              <span class="tag">ArcPy</span>
+              <span class="tag">Spatial Analysis</span>
+              <span class="tag">AI Automation</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="upcoming-card">
+          <span class="upcoming-num">04</span>
+          <div>
+            <h3>ArcGIS Online &amp; Web GIS with AI Automation</h3>
+            <div class="tag-row">
+              <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
+              <span class="tag">ArcGIS Online</span>
+              <span class="tag">Web GIS</span>
+              <span class="tag">AI Automation</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="upcoming-card">
+          <span class="upcoming-num">05</span>
+          <div>
+            <h3>Machine Learning &amp; AI in ArcGIS Pro</h3>
+            <div class="tag-row">
+              <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">ArcGIS Pro</span>
+              <span class="tag">AI</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="upcoming-card">
+          <span class="upcoming-num">06</span>
+          <div>
+            <h3>Deep Learning &amp; AI-Powered ArcGIS Pro</h3>
+            <div class="tag-row">
+              <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
+              <span class="tag">Deep Learning</span>
+              <span class="tag">ArcGIS Pro</span>
+              <span class="tag">AI</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="upcoming-card span-full">
+          <span class="upcoming-num">07</span>
+          <div>
+            <h3>GeoAI &amp; Intelligent GIS Automation</h3>
+            <div class="tag-row">
+              <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
+              <span class="tag">GeoAI</span>
+              <span class="tag">Intelligent GIS</span>
+              <span class="tag">AI Automation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="upcoming-footer">
+        <strong><span class="geox">GEOX</span> Spatial Solution · Making Spatial Skills Simple</strong>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="courses.html#upcoming-courses" class="btn btn-outline btn-sm">View all courses</a>
+          <a href="https://chat.whatsapp.com/DiEanRp5JZW9wPlZE9EsSO" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>Get course updates</a>
         </div>
       </div>
     </div>
@@ -529,6 +662,7 @@ layer = QgsProject.<span class="f">instance</span>().<span class="f">mapLayersBy
         <h2>Learn</h2>
         <ul>
           <li><a href="courses.html">Courses</a></li>
+          <li><a href="giveaway.html">Giveaway</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="data.html">Data repository</a></li>
           <li><a href="blog.html">Blog</a></li>
