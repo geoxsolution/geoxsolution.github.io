@@ -49,6 +49,46 @@
   .toc { position: static; padding-bottom: var(--s-300); border-bottom: 1px solid var(--border-soft); }
 
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .outputs-grid { grid-template-columns: repeat(2, 1fr); }
+
+  body.has-mobile-enroll-bar { padding-bottom: 5.5rem; }
+  .mobile-enroll-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 420;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    padding: 0.65rem var(--gutter);
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -8px 24px rgba(15, 30, 44, 0.1);
+  }
+  .mobile-enroll-info strong {
+    display: block;
+    font-size: 1.0625rem;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+  .mobile-enroll-info del {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 0.3rem;
+  }
+  .mobile-enroll-info span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--amber);
+  }
+  body.has-mobile-enroll-bar .whatsapp-float { bottom: 5.125rem; }
+  body.has-mobile-enroll-bar .back-to-top { bottom: 8.375rem; }
 }
 
 /* ---------- Mobile ---------- */
@@ -89,7 +129,8 @@
   .final-cta .cta-panel { padding: var(--s-600) var(--s-300); }
   .final-cta .cta-actions .btn { width: 100%; }
 
-  .grid-2, .grid-3, .grid-4, .prize-grid, .content-types-grid, .upcoming-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .prize-grid, .content-types-grid, .upcoming-grid, .outputs-grid, .req-grid, .verify-meta-grid { grid-template-columns: 1fr; }
+  .instructor-header { flex-direction: column; align-items: flex-start; }
   .upcoming-card.span-full { grid-column: auto; }
   .bento { grid-template-columns: 1fr; }
   .bento .span-4, .bento .span-2, .bento .span-6 { grid-column: auto; }
@@ -121,6 +162,8 @@
 
   .whatsapp-float { right: var(--s-200); bottom: var(--s-200); padding: 0.5625rem 0.875rem; font-size: 0.75rem; }
   .back-to-top { right: var(--s-200); bottom: calc(var(--s-200) + 3rem); }
+  body.has-mobile-enroll-bar .whatsapp-float { bottom: 5rem; }
+  body.has-mobile-enroll-bar .back-to-top { bottom: 8.125rem; }
 }
 
 /* ---------- Small phones ---------- */

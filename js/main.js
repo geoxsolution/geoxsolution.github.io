@@ -197,6 +197,212 @@
     document.body.appendChild(waFloat);
   }
 
+  /* ---------- Live countdown timers ---------- */
+  document.querySelectorAll("[data-countdown]").forEach(function (box) {
+    var primaryMs = Date.parse(box.getAttribute("data-countdown"));
+    var fallbackAttr = box.getAttribute("data-countdown-fallback");
+    var fallbackMs = fallbackAttr ? Date.parse(fallbackAttr) : NaN;
+    var fallbackLabel = box.getAttribute("data-countdown-fallback-label");
+    var endedText = box.getAttribute("data-countdown-ended") || "Ended";
+    var labelEl = box.querySelector("[data-cd-label]");
+    var gridEl = box.querySelector(".countdown-grid");
+    var daysEl = box.querySelector("[data-cd-days]");
+    var hoursEl = box.querySelector("[data-cd-hours]");
+    var minsEl = box.querySelector("[data-cd-mins]");
+    var secsEl = box.querySelector("[data-cd-secs]");
+    if (isNaN(primaryMs) || !daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+    var pad2 = function (n) { return n < 10 ? "0" + n : String(n); };
+    var switched = false;
+    var timerId = null;
+
+    var tick = function () {
+      var now = Date.now();
+      var target = primaryMs;
+      if (now >= primaryMs && !isNaN(fallbackMs)) {
+        target = fallbackMs;
+        if (!switched) {
+          switched = true;
+          if (labelEl && fallbackLabel) labelEl.textContent = fallbackLabel;
+        }
+      }
+      var diff = target - now;
+      if (diff <= 0) {
+        if (gridEl) gridEl.style.display = "none";
+        if (labelEl) {
+          labelEl.textContent = endedText;
+          labelEl.classList.add("countdown-ended");
+        }
+        if (timerId) clearInterval(timerId);
+        return;
+      }
+      var totalSec = Math.floor(diff / 1000);
+      var days = Math.floor(totalSec / 86400);
+      var hours = Math.floor((totalSec % 86400) / 3600);
+      var mins = Math.floor((totalSec % 3600) / 60);
+      var secs = totalSec % 60;
+      daysEl.textContent = pad2(days);
+      hoursEl.textContent = pad2(hours);
+      minsEl.textContent = pad2(mins);
+      secsEl.textContent = pad2(secs);
+    };
+
+    tick();
+    timerId = setInterval(tick, 1000);
+  });
+
+  /* ---------- One-tap clipboard copy ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var origHtml = btn.innerHTML;
+    var timer = null;
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy") || "";
+      var copiedLabel = btn.getAttribute("data-copied-label") || "Copied!";
+      var done = function () {
+        btn.classList.add("is-copied");
+        btn.innerHTML = '<i class="ph ph-check" aria-hidden="true"></i><span>' + copiedLabel + "</span>";
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.innerHTML = origHtml;
+        }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+
+  /* ---------- Expand/Collapse all curriculum days ---------- */
+  document.querySelectorAll("[data-accordion-toggle]").forEach(function (btn) {
+    var selector = btn.getAttribute("data-accordion-toggle");
+    var items = Array.prototype.slice.call(document.querySelectorAll(selector));
+    if (!items.length) return;
+    var syncLabel = function () {
+      var allOpen = items.every(function (d) { return d.open; });
+      btn.textContent = allOpen ? "Collapse all days" : "Expand all days";
+      btn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+    };
+    syncLabel();
+    btn.addEventListener("click", function () {
+      var anyClosed = items.some(function (d) { return !d.open; });
+      items.forEach(function (d, idx) { d.open = anyClosed ? true : idx === 0; });
+      syncLabel();
+    });
+    items.forEach(function (d) {
+      d.addEventListener("toggle", syncLabel);
+    });
+  });
+
+  /* ---------- Courses section filter ---------- */
+  document.querySelectorAll("[data-course-filter]").forEach(function (bar) {
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll(".filter-btn"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll("[data-course-group]"));
+    var dividers = Array.prototype.slice.call(document.querySelectorAll("[data-course-divider]"));
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var filter = btn.getAttribute("data-filter") || "all";
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        groups.forEach(function (el) {
+          var tokens = (el.getAttribute("data-course-group") || "").split(/\s+/);
+          var show = filter === "all" || tokens.indexOf(filter) !== -1;
+          el.style.display = show ? "" : "none";
+        });
+        dividers.forEach(function (div) {
+          div.style.display = filter === "all" ? "" : "none";
+        });
+      });
+    });
+  });
+
+  /* ---------- Lightweight YouTube playlist preview modal ---------- */
+  var ytTriggers = document.querySelectorAll("[data-yt-preview]");
+  if (ytTriggers.length) {
+    var ytModal = null;
+    var ytFrame = null;
+    var ytTitleEl = null;
+    var ytCloseBtn = null;
+    var lastTrigger = null;
+
+    var closeYtModal = function () {
+      if (!ytModal) return;
+      ytModal.classList.remove("is-open");
+      ytModal.setAttribute("aria-hidden", "true");
+      if (ytFrame) ytFrame.src = "";
+      if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+    };
+
+    var ensureYtModal = function () {
+      if (ytModal) return;
+      ytModal = document.createElement("div");
+      ytModal.id = "yt-preview-modal";
+      ytModal.className = "yt-modal";
+      ytModal.setAttribute("role", "dialog");
+      ytModal.setAttribute("aria-modal", "true");
+      ytModal.setAttribute("aria-hidden", "true");
+      ytModal.setAttribute("aria-labelledby", "yt-modal-title");
+      ytModal.innerHTML =
+        '<div class="yt-modal-dialog">' +
+          '<div class="yt-modal-head">' +
+            '<h3 id="yt-modal-title">Course Preview</h3>' +
+            '<button type="button" class="yt-modal-close" aria-label="Close video preview"><i class="ph ph-x" aria-hidden="true"></i></button>' +
+          '</div>' +
+          '<div class="yt-modal-frame"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Course video preview"></iframe></div>' +
+        '</div>';
+      document.body.appendChild(ytModal);
+      ytFrame = ytModal.querySelector("iframe");
+      ytTitleEl = ytModal.querySelector("#yt-modal-title");
+      ytCloseBtn = ytModal.querySelector(".yt-modal-close");
+      ytCloseBtn.addEventListener("click", closeYtModal);
+      ytModal.addEventListener("click", function (e) {
+        if (e.target === ytModal) closeYtModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && ytModal.classList.contains("is-open")) closeYtModal();
+      });
+    };
+
+    ytTriggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        ensureYtModal();
+        lastTrigger = trigger;
+        var listId = trigger.getAttribute("data-yt-preview");
+        var title = trigger.getAttribute("data-yt-title") || "Course Preview";
+        ytTitleEl.textContent = title;
+        ytFrame.src = "https://www.youtube-nocookie.com/embed/videoseries?list=" + encodeURIComponent(listId) + "&autoplay=1";
+        ytModal.classList.add("is-open");
+        ytModal.setAttribute("aria-hidden", "false");
+        ytCloseBtn.focus();
+      });
+    });
+  }
+
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-current-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

@@ -36,8 +36,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 
-<link rel="stylesheet" href="css/style.css?v=11">
-<link rel="stylesheet" href="css/responsive.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/responsive.css?v=13">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -90,7 +90,14 @@
         </div>
       </div>
 
-      <div class="subsection-title reveal">
+      <div class="filter-bar reveal" role="group" aria-label="Filter courses" data-course-filter style="margin-bottom:1.75rem;">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Courses</button>
+        <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Live Paid</button>
+        <button type="button" class="filter-btn" data-filter="free" aria-pressed="false">Free YouTube</button>
+        <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Upcoming</button>
+      </div>
+
+      <div class="subsection-title reveal" data-course-group="live free">
         <div>
           <span class="eyebrow">Available now</span>
           <h2>Available courses</h2>
@@ -98,11 +105,11 @@
         <p>Live paid training and free video courses available right now.</p>
       </div>
 
-      <article class="card reveal" id="applied-gis-remote-sensing" style="padding:1.5rem;">
+      <article class="card reveal" id="applied-gis-remote-sensing" data-course-group="live" style="padding:1.5rem;">
         <div class="split" style="gap:2rem;align-items:center;">
           <div>
             <a href="courses/applied-gis-remote-sensing.html" style="display:block;overflow:hidden;border-radius:var(--r-xl);border:1px solid var(--border-soft);">
-              <img src="assets/images/courses/applied-gis-poster.svg?v=9" width="800" height="500" alt="Applied GIS, Remote Sensing and AI Automation — 8 Day Live Online Course poster" loading="lazy" style="width:100%;height:auto;display:block;">
+              <img src="assets/images/courses/applied-gis-poster.svg?v=10" width="800" height="500" alt="Applied GIS, Remote Sensing and AI Automation — 8 Day Live Online Course poster" loading="lazy" style="width:100%;height:auto;display:block;">
             </a>
           </div>
           <div style="display:flex;flex-direction:column;gap:0.75rem;">
@@ -127,7 +134,7 @@
               <span><strong>ক্লাসের দিন ও সময়:</strong> শুক্র, শনি ও বুধ · রাত ৯:৩০</span>
               <span><strong>মোট ক্লাস:</strong> ৮টি (Google Meet এ লাইভ)</span>
               <span><strong>সুবিধা:</strong> রেকর্ডিং ও সার্টিফিকেট</span>
-              <span><strong>পেমেন্ট (bKash/Nagad):</strong> 01797876198</span>
+              <span><strong>পেমেন্ট (bKash/Nagad):</strong> 01797876198 <button type="button" class="copy-chip" data-copy="01797876198" data-copied-label="Copied!"><i class="ph ph-copy" aria-hidden="true"></i><span>Copy</span></button></span>
               <span><strong>আর্লি বার্ড শেষ:</strong> ১৬ ডিসেম্বর ২০২৬</span>
             </div>
             <div style="margin-top:0.25rem;">
@@ -144,8 +151,8 @@
         </div>
       </article>
 
-      <h3 style="margin:2.5rem 0 1.25rem;font-size:1.25rem;">Free video courses</h3>
-      <div class="grid grid-2">
+      <h3 style="margin:2.5rem 0 1.25rem;font-size:1.25rem;" data-course-group="free">Free video courses</h3>
+      <div class="grid grid-2" data-course-group="free">
         <article class="card media-card reveal" id="gis-qgis-basics">
           <div class="media">
             <img src="assets/images/courses/qgis-basics-poster.svg" alt="GIS and QGIS Basics — 8 Video Free YouTube Course poster" loading="lazy">
@@ -175,7 +182,10 @@
             </div>
             <div class="meta-row">
               <span class="price" style="color:var(--green);">Free <small>8 Videos</small></span>
-              <a href="https://youtube.com/playlist?list=PL8CS0IkciXsC3qHU42LCcmqHZauR3woP7" target="_blank" rel="noopener" class="btn btn-sm btn-primary" lang="bn"><i class="ph ph-youtube-logo" aria-hidden="true"></i>পুরো প্লেলিস্ট ফ্রি দেখুন ↗</a>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" data-yt-preview="PL8CS0IkciXsC3qHU42LCcmqHZauR3woP7" data-yt-title="GIS &amp; QGIS Basics (8 Videos)"><i class="ph ph-play-circle" aria-hidden="true"></i>Preview</button>
+                <a href="https://youtube.com/playlist?list=PL8CS0IkciXsC3qHU42LCcmqHZauR3woP7" target="_blank" rel="noopener" class="btn btn-sm btn-primary" lang="bn"><i class="ph ph-youtube-logo" aria-hidden="true"></i>পুরো প্লেলিস্ট ফ্রি দেখুন ↗</a>
+              </div>
             </div>
           </div>
         </article>
@@ -210,7 +220,10 @@
             </div>
             <div class="meta-row">
               <span class="price" style="color:var(--green);">Free <small>YouTube Playlist</small></span>
-              <a href="https://youtube.com/playlist?list=PL8CS0IkciXsA8iP-AOFtpd3AwlNJKKiCU&amp;si=mY-INi0VgcF9myp2" target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="ph ph-youtube-logo" aria-hidden="true"></i>Watch free ↗</a>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-outline" data-yt-preview="PL8CS0IkciXsA8iP-AOFtpd3AwlNJKKiCU" data-yt-title="TerrSet GIS: Multi-Criteria Evaluation (MCE)"><i class="ph ph-play-circle" aria-hidden="true"></i>Preview</button>
+                <a href="https://youtube.com/playlist?list=PL8CS0IkciXsA8iP-AOFtpd3AwlNJKKiCU&amp;si=mY-INi0VgcF9myp2" target="_blank" rel="noopener" class="btn btn-sm btn-primary"><i class="ph ph-youtube-logo" aria-hidden="true"></i>Watch free ↗</a>
+              </div>
             </div>
           </div>
         </article>
@@ -218,10 +231,10 @@
     </div>
   </section>
 
-  <div class="container"><div class="divider-block"></div></div>
+  <div class="container" data-course-divider><div class="divider-block"></div></div>
 
   <!-- ============ UPCOMING COURSES ============ -->
-  <section id="upcoming-courses" class="section-pad section-tint">
+  <section id="upcoming-courses" class="section-pad section-tint" data-course-group="upcoming">
     <div class="container">
       <div class="subsection-title reveal">
         <div>
@@ -234,7 +247,7 @@
       <div class="upcoming-grid">
         <article class="upcoming-card">
           <span class="upcoming-num">01</span>
-          <div>
+          <div class="upcoming-card-body">
             <h3>Python for ArcGIS Pro: ArcPy &amp; AI Automation Fundamentals</h3>
             <div class="tag-row">
               <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
@@ -243,12 +256,15 @@
               <span class="tag">ArcPy</span>
               <span class="tag">AI Automation</span>
             </div>
+            <div class="upcoming-actions">
+              <a href="https://wa.me/8801410178198?text=Hi%20GEOX%2C%20please%20notify%20me%20when%20%22Python%20for%20ArcGIS%20Pro%3A%20ArcPy%20%26%20AI%20Automation%20Fundamentals%22%20launches!" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="ph ph-bell-ringing" aria-hidden="true"></i>Notify me</a>
+            </div>
           </div>
         </article>
 
         <article class="upcoming-card">
           <span class="upcoming-num">02</span>
-          <div>
+          <div class="upcoming-card-body">
             <h3>ArcPy Automation &amp; AI-Powered Geoprocessing</h3>
             <div class="tag-row">
               <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
@@ -256,12 +272,15 @@
               <span class="tag">Geoprocessing</span>
               <span class="tag">AI Automation</span>
             </div>
+            <div class="upcoming-actions">
+              <a href="https://wa.me/8801410178198?text=Hi%20GEOX%2C%20please%20notify%20me%20when%20%22ArcPy%20Automation%20%26%20AI-Powered%20Geoprocessing%22%20launches!" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="ph ph-bell-ringing" aria-hidden="true"></i>Notify me</a>
+            </div>
           </div>
         </article>
 
         <article class="upcoming-card">
           <span class="upcoming-num">03</span>
-          <div>
+          <div class="upcoming-card-body">
             <h3>ArcPy Spatial Analysis &amp; AI Automation</h3>
             <div class="tag-row">
               <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
@@ -269,12 +288,15 @@
               <span class="tag">Spatial Analysis</span>
               <span class="tag">AI Automation</span>
             </div>
+            <div class="upcoming-actions">
+              <a href="https://wa.me/8801410178198?text=Hi%20GEOX%2C%20please%20notify%20me%20when%20%22ArcPy%20Spatial%20Analysis%20%26%20AI%20Automation%22%20launches!" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="ph ph-bell-ringing" aria-hidden="true"></i>Notify me</a>
+            </div>
           </div>
         </article>
 
         <article class="upcoming-card">
           <span class="upcoming-num">04</span>
-          <div>
+          <div class="upcoming-card-body">
             <h3>ArcGIS Online &amp; Web GIS with AI Automation</h3>
             <div class="tag-row">
               <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
@@ -282,12 +304,15 @@
               <span class="tag">Web GIS</span>
               <span class="tag">AI Automation</span>
             </div>
+            <div class="upcoming-actions">
+              <a href="https://wa.me/8801410178198?text=Hi%20GEOX%2C%20please%20notify%20me%20when%20%22ArcGIS%20Online%20%26%20Web%20GIS%20with%20AI%20Automation%22%20launches!" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="ph ph-bell-ringing" aria-hidden="true"></i>Notify me</a>
+            </div>
           </div>
         </article>
 
         <article class="upcoming-card">
           <span class="upcoming-num">05</span>
-          <div>
+          <div class="upcoming-card-body">
             <h3>Machine Learning &amp; AI in ArcGIS Pro</h3>
             <div class="tag-row">
               <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
@@ -295,12 +320,15 @@
               <span class="tag">ArcGIS Pro</span>
               <span class="tag">AI</span>
             </div>
+            <div class="upcoming-actions">
+              <a href="https://wa.me/8801410178198?text=Hi%20GEOX%2C%20please%20notify%20me%20when%20%22Machine%20Learning%20%26%20AI%20in%20ArcGIS%20Pro%22%20launches!" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="ph ph-bell-ringing" aria-hidden="true"></i>Notify me</a>
+            </div>
           </div>
         </article>
 
         <article class="upcoming-card">
           <span class="upcoming-num">06</span>
-          <div>
+          <div class="upcoming-card-body">
             <h3>Deep Learning &amp; AI-Powered ArcGIS Pro</h3>
             <div class="tag-row">
               <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
@@ -308,18 +336,24 @@
               <span class="tag">ArcGIS Pro</span>
               <span class="tag">AI</span>
             </div>
+            <div class="upcoming-actions">
+              <a href="https://wa.me/8801410178198?text=Hi%20GEOX%2C%20please%20notify%20me%20when%20%22Deep%20Learning%20%26%20AI-Powered%20ArcGIS%20Pro%22%20launches!" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="ph ph-bell-ringing" aria-hidden="true"></i>Notify me</a>
+            </div>
           </div>
         </article>
 
         <article class="upcoming-card span-full">
           <span class="upcoming-num">07</span>
-          <div>
+          <div class="upcoming-card-body">
             <h3>GeoAI &amp; Intelligent GIS Automation</h3>
             <div class="tag-row">
               <span class="badge badge-soon"><span class="badge-dot"></span>Coming soon</span>
               <span class="tag">GeoAI</span>
               <span class="tag">Intelligent GIS</span>
               <span class="tag">AI Automation</span>
+            </div>
+            <div class="upcoming-actions">
+              <a href="https://wa.me/8801410178198?text=Hi%20GEOX%2C%20please%20notify%20me%20when%20%22GeoAI%20%26%20Intelligent%20GIS%20Automation%22%20launches!" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="ph ph-bell-ringing" aria-hidden="true"></i>Notify me</a>
             </div>
           </div>
         </article>
@@ -367,6 +401,7 @@
           <li><a href="projects.html">Projects</a></li>
           <li><a href="data.html">Data repository</a></li>
           <li><a href="blog.html">Blog</a></li>
+          <li><a href="verify.html">Verify certificate</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -399,9 +434,9 @@
 <a href="https://wa.me/8801410178198" target="_blank" rel="noopener" class="whatsapp-float" aria-label="WhatsApp us"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span>WhatsApp us</span></a>
 <a href="#main-content" class="back-to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
-<script src="js/navigation.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
-<script src="js/filters.js?v=2"></script>
-<script src="js/components.js?v=2"></script>
+<script src="js/navigation.js?v=13"></script>
+<script src="js/main.js?v=13"></script>
+<script src="js/filters.js?v=13"></script>
+<script src="js/components.js?v=13"></script>
 </body>
 </html>

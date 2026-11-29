@@ -1701,6 +1701,450 @@ ol.bn-rules a { color: var(--accent); font-weight: 600; }
   flex-wrap: wrap;
   gap: 1rem;
 }
+.upcoming-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.upcoming-actions {
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Live Countdown Widget ---------- */
+.countdown-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--r-xl);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border-soft);
+}
+.countdown-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.25rem;
+  border-radius: var(--r-lg);
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.countdown-num {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.countdown-cap {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--on-navy-secondary);
+  margin-top: 0.1rem;
+}
+.countdown-ended {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+/* ---------- One-Tap Copy Button ---------- */
+.copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.4rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy);
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color var(--dur-color) var(--ease), border-color var(--dur-color) var(--ease), color var(--dur-color) var(--ease);
+}
+.copy-chip:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.copy-chip.is-copied {
+  background: #e3f4ea;
+  border-color: rgba(31, 122, 77, 0.4);
+  color: var(--green);
+}
+
+/* ---------- Collapsible Curriculum Accordion ---------- */
+.curriculum-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.curriculum-head h2 {
+  margin: 0;
+}
+details.day-card {
+  padding: 0;
+  overflow: hidden;
+}
+.day-card-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.15rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  user-select: none;
+  transition: background-color var(--dur-color) var(--ease);
+}
+.day-card-summary::-webkit-details-marker { display: none; }
+.day-card-summary:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.day-card-summary-main {
+  flex: 1;
+  min-width: 0;
+}
+.day-card-summary-main .day-card-head {
+  margin-bottom: 0.45rem;
+  justify-content: flex-start;
+  gap: 0.65rem;
+}
+.day-card-summary-main h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+.day-card-toggle-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--navy);
+  font-size: 1rem;
+  transition: transform var(--dur-color) var(--ease), background-color var(--dur-color) var(--ease), color var(--dur-color) var(--ease);
+}
+details.day-card[open] .day-card-toggle-icon {
+  transform: rotate(45deg);
+  background: var(--navy);
+  color: var(--on-navy);
+}
+.day-card-body {
+  padding: 0 1.4rem 1.35rem;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.95rem;
+}
+
+/* ---------- Instructor Avatar Header ---------- */
+.instructor-header {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  margin-bottom: 1.125rem;
+}
+.instructor-avatar {
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+/* ---------- Course Outputs & Prerequisites ---------- */
+.outputs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-200);
+  margin: 1rem 0 2rem;
+}
+.output-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+.output-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--navy);
+  border-bottom: 1px solid var(--border-soft);
+}
+.output-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.output-code-preview {
+  height: 100%;
+  margin: 0;
+  padding: 0.875rem 1rem;
+  background: #0f2238;
+  color: #d6e6f3;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow: hidden;
+}
+.output-code-preview .kw { color: #f5c518; }
+.output-code-preview .cm { color: #7ca3c4; }
+.output-body {
+  padding: 1rem 1.15rem 1.15rem;
+}
+.output-body h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+}
+.output-body p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.req-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 1rem 0 2rem;
+}
+.req-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.req-item .ph {
+  font-size: 1.35rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.req-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+.req-item span {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* ---------- Enrollment QR & Share Row ---------- */
+.enroll-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: var(--r-xl);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border-soft);
+}
+.enroll-qr-box img {
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: var(--r-md);
+  background: #ffffff;
+  padding: 0.25rem;
+  border: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+.enroll-qr-box strong {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  margin-bottom: 0.15rem;
+}
+.enroll-qr-box p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.share-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---------- Sticky Mobile Enroll Bar ---------- */
+.mobile-enroll-bar {
+  display: none;
+}
+
+/* ---------- YouTube Preview Modal ---------- */
+.yt-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 30, 44, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.yt-modal.is-open {
+  display: flex;
+}
+.yt-modal-dialog {
+  width: min(100%, 54rem);
+  border-radius: var(--r-2xl);
+  background: #0f2238;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.yt-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.yt-modal-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #ffffff;
+}
+.yt-modal-close {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.yt-modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.yt-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+.yt-modal-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Certificate Verifier ---------- */
+.verify-card {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.verify-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.verify-input {
+  flex: 1 1 16rem;
+  min-height: 2.875rem;
+  padding: 0.625rem 1rem;
+  border-radius: var(--r-xl);
+  border: 1.5px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+}
+.verify-input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+.verify-result {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: var(--r-2xl);
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 255, 255, 0.8);
+}
+.verify-result.is-valid {
+  border-color: rgba(31, 122, 77, 0.35);
+  background: rgba(227, 244, 234, 0.55);
+}
+.verify-result.is-invalid {
+  border-color: rgba(180, 35, 24, 0.3);
+  background: rgba(254, 242, 242, 0.7);
+}
+.verify-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem 1.25rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+}
+.verify-meta-grid div span {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.verify-meta-grid div strong {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
