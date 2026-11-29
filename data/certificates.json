@@ -2,8 +2,23 @@
   "GEOX-2026-DEMO": {
     "id": "GEOX-2026-DEMO",
     "name": "Demo Participant (Sample Record)",
-    "course": "Applied GIS, Remote Sensing & AI Automation (8-Day Live Course)",
+    "institution": "University of Rajshahi",
+    "course": "Applied GIS, Remote Sensing & AI Automation",
+    "batch": "Batch 01 (December 2026)",
+    "duration": "8 Days · Live Online",
     "issued": "January 2027",
+    "issuedYear": 2027,
+    "issuedMonth": 1,
+    "grade": "Completed with Distinction",
+    "project": "Land Cover & Spectral Index Mapping of Rajshahi District",
+    "skills": [
+      "ArcGIS Pro",
+      "Remote Sensing",
+      "NDVI / NDWI / NDBI",
+      "DEM Analysis",
+      "Python (ArcPy)",
+      "AI Automation"
+    ],
     "partner": "Rajshahi University Higher Study Club (RUHSC)",
     "instructor": "Md. Yeamun Hasan Soumick",
     "status": "Verified Sample"

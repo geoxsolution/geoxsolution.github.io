@@ -2085,9 +2085,18 @@ details.day-card[open] .day-card-toggle-icon {
 
 /* ---------- Certificate Verifier ---------- */
 .verify-card {
-  max-width: 44rem;
+  max-width: 54rem;
   margin: 0 auto;
   padding: 2rem;
+}
+.verify-quick-test {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
 }
 .verify-form {
   display: flex;
@@ -2103,6 +2112,8 @@ details.day-card[open] .day-card-toggle-icon {
   background: rgba(255, 255, 255, 0.9);
   font-family: var(--font-mono);
   font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--text-primary);
 }
 .verify-input:focus {
@@ -2110,25 +2121,159 @@ details.day-card[open] .day-card-toggle-icon {
   border-color: var(--accent);
 }
 .verify-result {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   padding: 1.5rem;
   border-radius: var(--r-2xl);
   border: 1px solid var(--border-soft);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.88);
 }
 .verify-result.is-valid {
   border-color: rgba(31, 122, 77, 0.35);
-  background: rgba(227, 244, 234, 0.55);
+  background: linear-gradient(180deg, rgba(227, 244, 234, 0.45), rgba(255, 255, 255, 0.92));
 }
-.verify-result.is-invalid {
-  border-color: rgba(180, 35, 24, 0.3);
-  background: rgba(254, 242, 242, 0.7);
+.verify-result.is-invalid,
+.verify-result.is-revoked {
+  border-color: rgba(180, 35, 24, 0.35);
+  background: rgba(254, 242, 242, 0.78);
 }
+.cert-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.cert-status-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--green);
+}
+.verify-result.is-revoked .cert-status-title {
+  color: var(--danger);
+}
+.cert-status-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Digital Certificate Preview Card */
+.cert-preview {
+  position: relative;
+  padding: 2rem 2.25rem 1.75rem;
+  border-radius: var(--r-xl);
+  background: linear-gradient(145deg, #ffffff 0%, #f6f9fc 60%, #edf3fa 100%);
+  border: 2px solid var(--navy);
+  outline: 1px solid rgba(245, 197, 24, 0.65);
+  outline-offset: -8px;
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+  overflow: hidden;
+  margin-bottom: 1.35rem;
+}
+.cert-preview::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--accent) 55%, #f5c518 100%);
+}
+.cert-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 1.25rem;
+}
+.cert-preview-logos {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.cert-preview-logos img {
+  height: 2.25rem;
+  width: auto;
+  display: block;
+}
+.cert-preview-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+.cert-preview-presented {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+.cert-preview-name {
+  margin: 0.25rem 0 0.2rem;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.cert-preview-inst {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.cert-preview-course {
+  margin: 0 0 0.35rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.cert-preview-sub {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.cert-preview-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+}
+.cert-preview-foot > div span {
+  display: block;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.cert-preview-foot > div strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
 .verify-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.875rem 1.25rem;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-soft);
 }
@@ -2144,6 +2289,82 @@ details.day-card[open] .day-card-toggle-icon {
   font-size: 0.9375rem;
   color: var(--text-primary);
   margin-top: 0.15rem;
+}
+.cert-skills {
+  margin-top: 1.125rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+}
+.cert-skills-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.verify-actions {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.verify-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-200);
+  max-width: 54rem;
+  margin: 2rem auto 0;
+}
+.verify-step-card {
+  padding: 1.25rem;
+}
+.verify-step-card h3 {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1rem;
+}
+.verify-step-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media print {
+  .site-header,
+  .page-hero,
+  .verify-form,
+  .verify-quick-test,
+  .verify-actions,
+  .verify-steps,
+  .site-footer,
+  .whatsapp-float,
+  .back-to-top {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .section-pad {
+    padding: 0 !important;
+  }
+  .verify-card,
+  .verify-result {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  .cert-preview {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+  }
 }
 
 /* ---------- Reduced motion ---------- */

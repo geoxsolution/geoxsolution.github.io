@@ -129,8 +129,10 @@
   .final-cta .cta-panel { padding: var(--s-600) var(--s-300); }
   .final-cta .cta-actions .btn { width: 100%; }
 
-  .grid-2, .grid-3, .grid-4, .prize-grid, .content-types-grid, .upcoming-grid, .outputs-grid, .req-grid, .verify-meta-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .prize-grid, .content-types-grid, .upcoming-grid, .outputs-grid, .req-grid, .verify-meta-grid, .verify-steps { grid-template-columns: 1fr; }
   .instructor-header { flex-direction: column; align-items: flex-start; }
+  .cert-preview { padding: 1.35rem 1.25rem; }
+  .cert-preview-name { font-size: 1.35rem; }
   .upcoming-card.span-full { grid-column: auto; }
   .bento { grid-template-columns: 1fr; }
   .bento .span-4, .bento .span-2, .bento .span-6 { grid-column: auto; }
