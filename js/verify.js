@@ -72,7 +72,6 @@
     var isSample = lowerStatus.indexOf("sample") !== -1;
     var verifyUrl = BASE_VERIFY_URL + "?id=" + encodeURIComponent(rec.id);
     var checkedOn = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-    var hasRuhsc = (rec.partner || "").toUpperCase().indexOf("RUHSC") !== -1;
 
     var statusIcon = isRevoked ? "ph-warning-circle" : "ph-seal-check";
     var cardClass = isRevoked ? "verify-result is-revoked" : "verify-result is-valid";
@@ -107,16 +106,11 @@
       skillsHtml += '</div></div>';
     }
 
-    var ruhscImgHtml = hasRuhsc
-      ? '<img src="assets/images/partners/ruhsc.png" alt="Rajshahi University Higher Study Club" style="height:2.1rem;">'
-      : "";
-
     var previewHtml = isRevoked ? "" : (
       '<div class="cert-preview">' +
         '<div class="cert-preview-head">' +
           '<div class="cert-preview-logos">' +
             '<img src="assets/logo/geox-logo.png" alt="GEOX Spatial Solution">' +
-            ruhscImgHtml +
           '</div>' +
           '<span class="tag" style="background:#fff;font-family:var(--font-mono);font-weight:600;">' + esc(rec.id) + '</span>' +
         '</div>' +
